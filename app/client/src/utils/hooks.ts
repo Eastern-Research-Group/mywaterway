@@ -1096,7 +1096,7 @@ function useSharedLayers({
     const alaskaNativeVillageOutFields = ['NAME', 'TRIBE_NAME'];
     const alaskaNativeVillages = new FeatureLayer({
       id: 'tribalLayer-1',
-      url: `${configFiles.data.services.tribal}/1`,
+      url: `${configFiles.data.services.tribal.url}/1`,
       title: 'Alaska Native Villages',
       outFields: alaskaNativeVillageOutFields,
       listMode: 'hide',
@@ -1115,7 +1115,7 @@ function useSharedLayers({
     const lower48TribalOutFields = ['TRIBE_NAME'];
     const otherTribes = new FeatureLayer({
       id: 'tribalLayer-5',
-      url: `${configFiles.data.services.tribal}/5`,
+      url: `${configFiles.data.services.tribal.url}/5`,
       title: 'Virginia Federally Recognized Tribes',
       outFields: lower48TribalOutFields,
       listMode: 'hide',
@@ -1143,7 +1143,7 @@ function useSharedLayers({
     });
     const americanIndianReservations = new FeatureLayer({
       id: 'tribalLayer-2',
-      url: `${configFiles.data.services.tribal}/2`,
+      url: `${configFiles.data.services.tribal.url}/2`,
       title: 'American Indian Reservations',
       outFields: lower48TribalOutFields,
       listMode: 'hide',
@@ -1160,7 +1160,7 @@ function useSharedLayers({
 
     const americanIndianOffReservations = new FeatureLayer({
       id: 'tribalLayer-3',
-      url: `${configFiles.data.services.tribal}/3`,
+      url: `${configFiles.data.services.tribal.url}/3`,
       title: 'American Indian Off-Reservation Trust Lands',
       outFields: lower48TribalOutFields,
       listMode: 'hide',
@@ -1177,7 +1177,7 @@ function useSharedLayers({
 
     const oklahomaStatisticalAreas = new FeatureLayer({
       id: 'tribalLayer-4',
-      url: `${configFiles.data.services.tribal}/4`,
+      url: `${configFiles.data.services.tribal.url}/4`,
       title: 'American Indian Oklahoma Statistical Areas',
       outFields: lower48TribalOutFields,
       listMode: 'hide',

@@ -249,7 +249,7 @@ function Page({ children }: Props) {
     const urls = [
       services.locatorUrl,
       services.mappedWater,
-      services.tribal,
+      services.tribal.url,
       services.waterbodyService.points,
       services.waterbodyService.lines,
       services.waterbodyService.areas,
@@ -275,7 +275,7 @@ function Page({ children }: Props) {
         // This intercepts the request and changes the query from 'LIKE (<text>%)'
         // to 'LIKE (%<text>%)'.
         const searchSettings = [
-          { url: services.tribal, column: 'TRIBE_NAME' },
+          { url: services.tribal.url, column: 'TRIBE_NAME' },
           { url: services.wbdUnconstrained, column: 'huc12' },
         ];
         searchSettings.forEach((search) => {

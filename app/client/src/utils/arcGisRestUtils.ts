@@ -1034,7 +1034,7 @@ function getLayerUrl(services: any, layer: LayerType): string {
   if (layer.widgetLayer?.type === 'url') url = layer.widgetLayer.url;
   if (['allWaterbodiesLayer', 'waterbodyLayer'].includes(layer.id))
     url = services.waterbodyService.base;
-  if (layer.id === 'tribalLayer') url = services.tribal;
+  if (layer.id === 'tribalLayer') url = services.tribal.url;
 
   return url;
 }

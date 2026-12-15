@@ -324,27 +324,9 @@ type SourceGroup = {
 
 // Source Names
 const ARC_GIS = 'ArcGIS';
-const ALASKA_NATIVE_VILLAGES = 'EPA Tribal Areas - Alaska Native Villages';
-const AMERICAN_INDIAN_RESERVATIONS =
-  'EPA Tribal Areas - American Indian Reservations';
-const AMERICAN_INDIAN_OFF_RESERVATION_TRUST_LANDS =
-  'EPA Tribal Areas - American Indian Off-Reservation Trust Lands';
-const AMERICAN_INDIAN_OKLAHOMA_STATISTICAL_AREAS =
-  'EPA Tribal Areas - American Indian Oklahoma Statistical Areas';
-const VIRGINIA_FEDERALLY_RECOGNIZED_TRIBES =
-  'Virginia Federally Recognized Tribes';
 const WATERSHEDS = 'Watersheds';
 const MONITORING_LOCATIONS = 'Monitoring Locations';
 const WATERBODIES = 'Waterbodies';
-
-const tribalLayerNames = new Set([
-  ALASKA_NATIVE_VILLAGES,
-  AMERICAN_INDIAN_RESERVATIONS,
-  AMERICAN_INDIAN_OFF_RESERVATION_TRUST_LANDS,
-  AMERICAN_INDIAN_OKLAHOMA_STATISTICAL_AREAS,
-  VIRGINIA_FEDERALLY_RECOGNIZED_TRIBES,
-]);
-
 // --- defaults ---
 const initialWebserviceErrorMessages: Record<string, string> = {
   [MONITORING_LOCATIONS]: '',
@@ -381,6 +363,8 @@ function LocationSearch({ route, label }: Readonly<Props>) {
   // Store the waterbody suggestions to avoid a second fetch.
   const waterbodySuggestions = useRef<WaterbodyCodesResult | null>(null);
 
+  const tribalLayerNames = new Set(services.tribal.searchSources.map((s) => s.name));
+
   const allPlaceholder = 'Search by address, zip code, or place...';
 
   const allSources = useMemo<LocationSearchSource[]>(
@@ -399,61 +383,20 @@ function LocationSearch({ route, label }: Readonly<Props>) {
           'Addr_type',
         ],
       }),
-      new LayerSearchSource({
-        name: ALASKA_NATIVE_VILLAGES,
-        layer: new FeatureLayer({
-          url: `${services.tribal}/1`,
-          listMode: 'hide',
-        }) as Layer,
-        searchFields: ['TRIBE_NAME'],
-        suggestionTemplate: '{TRIBE_NAME}',
-        exactMatch: false,
-        outFields: ['TRIBE_NAME'],
-      }),
-      new LayerSearchSource({
-        name: AMERICAN_INDIAN_RESERVATIONS,
-        layer: new FeatureLayer({
-          url: `${services.tribal}/2`,
-          listMode: 'hide',
-        }) as Layer,
-        searchFields: ['TRIBE_NAME'],
-        suggestionTemplate: '{TRIBE_NAME}',
-        exactMatch: false,
-        outFields: ['TRIBE_NAME'],
-      }),
-      new LayerSearchSource({
-        name: AMERICAN_INDIAN_OFF_RESERVATION_TRUST_LANDS,
-        layer: new FeatureLayer({
-          url: `${services.tribal}/3`,
-          listMode: 'hide',
-        }) as Layer,
-        searchFields: ['TRIBE_NAME'],
-        suggestionTemplate: '{TRIBE_NAME}',
-        exactMatch: false,
-        outFields: ['TRIBE_NAME'],
-      }),
-      new LayerSearchSource({
-        name: AMERICAN_INDIAN_OKLAHOMA_STATISTICAL_AREAS,
-        layer: new FeatureLayer({
-          url: `${services.tribal}/4`,
-          listMode: 'hide',
-        }) as Layer,
-        searchFields: ['TRIBE_NAME'],
-        suggestionTemplate: '{TRIBE_NAME}',
-        exactMatch: false,
-        outFields: ['TRIBE_NAME'],
-      }),
-      new LayerSearchSource({
-        name: VIRGINIA_FEDERALLY_RECOGNIZED_TRIBES,
-        layer: new FeatureLayer({
-          url: `${services.tribal}/5`,
-          listMode: 'hide',
-        }) as Layer,
-        searchFields: ['TRIBE_NAME'],
-        suggestionTemplate: '{TRIBE_NAME}',
-        exactMatch: false,
-        outFields: ['TRIBE_NAME'],
-      }),
+      ...services.tribal.searchSources.map(
+        ({ name, id, exactMatch, outFields, searchFields, suggestionTemplate }) => 
+          new LayerSearchSource({
+            name,
+            layer: new FeatureLayer({
+              url: `${services.tribal.url}/${id}`,
+              listMode: 'hide',
+            }) as Layer,
+            searchFields,
+            suggestionTemplate,
+            exactMatch,
+            outFields,
+          }),
+      ),
       new LayerSearchSource({
         name: WATERSHEDS,
         layer: new FeatureLayer({
@@ -573,13 +516,7 @@ function LocationSearch({ route, label }: Readonly<Props>) {
         id: 'tribal',
         name: 'EPA Tribal Areas',
         placeholder: 'Search EPA tribal areas...',
-        sources: pickSources([
-          ALASKA_NATIVE_VILLAGES,
-          AMERICAN_INDIAN_RESERVATIONS,
-          AMERICAN_INDIAN_OFF_RESERVATION_TRUST_LANDS,
-          AMERICAN_INDIAN_OKLAHOMA_STATISTICAL_AREAS,
-          VIRGINIA_FEDERALLY_RECOGNIZED_TRIBES,
-        ]),
+        sources: pickSources(Array.from(tribalLayerNames)),
       },
       {
         id: 'watershed',
