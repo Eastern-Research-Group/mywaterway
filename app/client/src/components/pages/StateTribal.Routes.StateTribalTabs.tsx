@@ -94,7 +94,7 @@ function StateTribalTabs() {
           tribes.data.find((tribe) => tribe.epaId === c);
 
         const queryTribalLayerByEpaId = async (c: number) => {
-          for (const source of services.tribal.searchSources) {
+          for (const source of services.tribal.layerSettings) {
             const response = await query.executeQueryJSON(
               `${services.tribal.url}/${source.id}`,
               {

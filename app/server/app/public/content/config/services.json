@@ -22,46 +22,116 @@
   "nonprofits": "https://services7.arcgis.com/RozrT2Mi6zTs0s5F/arcgis/rest/services/Nonprofits_10_24_18/FeatureServer/0/",
   "tribal": {
     "url": "https://geopub.epa.gov/arcgis/rest/services/EMEF/Tribal/MapServer",
-    "searchSources": [
+    "layerSettings": [
       {
-        "name": "EPA Tribal Areas - Alaska Native Villages",
+        "name": "Alaska Native Villages",
         "id": "1",
-        "exactMatch": false,
-        "outFields": ["TRIBE_NAME"],
+        "outFields": ["NAME", "TRIBE_NAME"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-marker",
+            "style": "circle",
+            "color": [158, 0, 124, 1],
+            "outline": {
+              "style": "solid",
+              "color": [0, 0, 0, 1],
+              "width": 0.75
+            }
+          }
+        },
+        "searchExactMatch": false,
         "searchFields": ["TRIBE_NAME"],
-        "suggestionTemplate": "{TRIBE_NAME}"
-      },
-      {
-        "name": "EPA Tribal Areas - American Indian Reservations",
-        "id": "2",
-        "exactMatch": false,
-        "outFields": ["TRIBE_NAME"],
-        "searchFields": ["TRIBE_NAME"],
-        "suggestionTemplate": "{TRIBE_NAME}"
-      },
-      {
-        "name": "EPA Tribal Areas - American Indian Off-Reservation Trust Lands",
-        "id": "3",
-        "exactMatch": false,
-        "outFields": ["TRIBE_NAME"],
-        "searchFields": ["TRIBE_NAME"],
-        "suggestionTemplate": "{TRIBE_NAME}"
-      },
-      {
-        "name": "EPA Tribal Areas - American Indian Oklahoma Statistical Areas",
-        "id": "4",
-        "exactMatch": false,
-        "outFields": ["TRIBE_NAME"],
-        "searchFields": ["TRIBE_NAME"],
-        "suggestionTemplate": "{TRIBE_NAME}"
+        "searchOutFields": ["TRIBE_NAME"],
+        "searchSuggestionTemplate": "{TRIBE_NAME}"
       },
       {
         "name": "Virginia Federally Recognized Tribes",
         "id": "5",
-        "exactMatch": false,
         "outFields": ["TRIBE_NAME"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-marker",
+            "style": "circle",
+            "color": [168, 112, 0, 1],
+            "outline": {
+              "style": "solid",
+              "color": [0, 0, 0, 1],
+              "width": 0.75
+            }
+          }
+        },
+        "searchExactMatch": false,
         "searchFields": ["TRIBE_NAME"],
-        "suggestionTemplate": "{TRIBE_NAME}"
+        "searchOutFields": ["TRIBE_NAME"],
+        "searchSuggestionTemplate": "{TRIBE_NAME}"
+      },
+      {
+        "name": "American Indian Reservations",
+        "id": "2",
+        "outFields": ["TRIBE_NAME"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-fill",
+            "style": "solid",
+            "color": [154, 154, 154, 0.75],
+            "outline": {
+              "style": "solid",
+              "color": [110, 110, 110, 0.75],
+              "width": 1
+            }
+          }
+        },
+        "searchExactMatch": false,
+        "searchFields": ["TRIBE_NAME"],
+        "searchOutFields": ["TRIBE_NAME"],
+        "searchSuggestionTemplate": "{TRIBE_NAME}"
+      },
+      {
+        "name": "American Indian Off-Reservation Trust Lands",
+        "id": "3",
+        "outFields": ["TRIBE_NAME"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-fill",
+            "style": "solid",
+            "color": [154, 154, 154, 0.75],
+            "outline": {
+              "style": "solid",
+              "color": [110, 110, 110, 0.75],
+              "width": 1
+            }
+          }
+        },
+        "searchExactMatch": false,
+        "searchFields": ["TRIBE_NAME"],
+        "searchOutFields": ["TRIBE_NAME"],
+        "searchSuggestionTemplate": "{TRIBE_NAME}"
+      },
+      {
+        "name": "American Indian Oklahoma Statistical Areas",
+        "id": "4",
+        "outFields": ["TRIBE_NAME"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-fill",
+            "style": "solid",
+            "color": [154, 154, 154, 0.75],
+            "outline": {
+              "style": "solid",
+              "color": [110, 110, 110, 0.75],
+              "width": 1
+            }
+          }
+        },
+        "searchExactMatch": false,
+        "searchFields": ["TRIBE_NAME"],
+        "searchOutFields": ["TRIBE_NAME"],
+        "searchSuggestionTemplate": "{TRIBE_NAME}"
       }
     ]
   },

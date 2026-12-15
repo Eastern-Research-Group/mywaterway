@@ -363,7 +363,7 @@ function LocationSearch({ route, label }: Readonly<Props>) {
   // Store the waterbody suggestions to avoid a second fetch.
   const waterbodySuggestions = useRef<WaterbodyCodesResult | null>(null);
 
-  const tribalLayerNames = new Set(services.tribal.searchSources.map((s) => s.name));
+  const tribalLayerNames = new Set(services.tribal.layerSettings.map((s) => s.name));
 
   const allPlaceholder = 'Search by address, zip code, or place...';
 
@@ -383,8 +383,8 @@ function LocationSearch({ route, label }: Readonly<Props>) {
           'Addr_type',
         ],
       }),
-      ...services.tribal.searchSources.map(
-        ({ name, id, exactMatch, outFields, searchFields, suggestionTemplate }) => 
+      ...services.tribal.layerSettings.map(
+        ({ name, id, searchExactMatch, searchOutFields, searchFields, searchSuggestionTemplate }) => 
           new LayerSearchSource({
             name,
             layer: new FeatureLayer({
@@ -392,9 +392,9 @@ function LocationSearch({ route, label }: Readonly<Props>) {
               listMode: 'hide',
             }) as Layer,
             searchFields,
-            suggestionTemplate,
-            exactMatch,
-            outFields,
+            suggestionTemplate: searchSuggestionTemplate,
+            exactMatch: searchExactMatch,
+            outFields: searchOutFields,
           }),
       ),
       new LayerSearchSource({

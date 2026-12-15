@@ -653,13 +653,15 @@ export interface ServicesData {
   stateBoundaries: string;
   tribal: {
     url: string;
-    searchSources: {
+    layerSettings: {
       name: string;
       id: string;
-      exactMatch: boolean;
       outFields: string[];
+      renderer: RendererProperties;
+      searchExactMatch: boolean;
       searchFields: string[];
-      suggestionTemplate: string;
+      searchOutFields: string[];
+      searchSuggestionTemplate: string;
     }[];
   };
   undergroundStorageTanks: string;
