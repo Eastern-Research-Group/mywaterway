@@ -46,7 +46,7 @@
         "searchSuggestionTemplate": "{TRIBE_NAME}"
       },
       {
-        "name": "Virginia Federally Recognized Tribes",
+        "name": "Virginia Federally Recognized Tribes (Point Locations)",
         "id": "5",
         "outFields": ["TRIBE_NAME"],
         "renderer": {
@@ -132,6 +132,28 @@
         "searchFields": ["TRIBE_NAME"],
         "searchOutFields": ["TRIBE_NAME"],
         "searchSuggestionTemplate": "{TRIBE_NAME}"
+      },
+      {
+        "name": "Virginia Federally Recognized Tribes (Trust Lands)",
+        "id": "6",
+        "outFields": ["Names"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-fill",
+            "style": "solid",
+            "color": [154, 154, 154, 0.75],
+            "outline": {
+              "style": "solid",
+              "color": [110, 110, 110, 0.75],
+              "width": 1
+            }
+          }
+        },
+        "searchExactMatch": false,
+        "searchFields": ["Names"],
+        "searchOutFields": ["Names"],
+        "searchSuggestionTemplate": "{Names}"
       }
     ]
   },
