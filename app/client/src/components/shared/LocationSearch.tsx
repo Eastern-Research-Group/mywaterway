@@ -1381,7 +1381,17 @@ function LocationSearch({ route, label }: Readonly<Props>) {
                     {filteredSuggestions.map((suggestions) => {
                       const title = getGroupTitle(suggestions, sourceGroups);
 
-                      const results = suggestions.results ?? [];
+                      //deduplicate results
+                      let results = suggestions.results ?? [];
+                      const added = new Set<string>();
+                      results = results.filter((r) => {
+                        if (!r.text) return true;
+                        if (added.has(r.text)) return false;
+                        added.add(r.text);
+                        return true;
+                      });
+                      suggestions.results = results;
+
                       layerEndIndex += results.length;
 
                       return (
