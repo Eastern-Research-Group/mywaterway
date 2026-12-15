@@ -989,7 +989,7 @@ function WaterbodyInfo({
   };
 
   // jsx
-  const tribeContent = labelValue('Tribe Name', attributes.TRIBE_NAME);
+  const tribeContent = labelValue('Tribe Name', attributes.TRIBE_NAME || attributes.Names);
 
   // jsx
   const watershedContent = (

@@ -136,7 +136,7 @@
       {
         "name": "Virginia Federally Recognized Tribes (Trust Lands)",
         "id": "6",
-        "outFields": ["Names"],
+        "outFields": ["Names", "EPA_ID", "LEAD_REGION"],
         "renderer": {
           "type": "simple",
           "symbol": {
