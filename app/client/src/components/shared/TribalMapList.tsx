@@ -6,11 +6,12 @@ import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@reach/tabs';
 import { css } from '@emotion/react';
 import { useNavigate } from 'react-router';
 import Basemap from '@arcgis/core/Basemap';
-import * as reactiveUtils from '@arcgis/core/core/reactiveUtils';
+import Extent from '@arcgis/core/geometry/Extent';
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import Graphic from '@arcgis/core/Graphic';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import GroupLayer from '@arcgis/core/layers/GroupLayer';
+import * as reactiveUtils from '@arcgis/core/core/reactiveUtils';
 import Viewpoint from '@arcgis/core/Viewpoint';
 import IconList from '~icons/fa7-solid/list';
 import IconMapMarkedAlt from '~icons/fa7-solid/map-marked-alt';
@@ -924,8 +925,22 @@ function TribalMap({
 
       // Get the extent of the selected tribes layer graphics.
       selectedTribeLayer.graphics.forEach((graphic) => {
-        if (fullExtent) fullExtent.union(graphic.geometry.extent);
-        else fullExtent = graphic.geometry.extent;
+        // create an extent around point geometries with a 1km offset
+        let extent = graphic.geometry.extent;
+        if (!extent) {
+          const offset = 1000;
+          const { x, y, spatialReference } = graphic.geometry;
+          extent = new Extent({
+            xmin: x - offset,
+            ymin: y - offset,
+            xmax: x + offset,
+            ymax: y + offset,
+            spatialReference,
+          });
+        }
+
+        if (fullExtent) fullExtent.union(extent);
+        else fullExtent = extent;
       });
 
       return fullExtent;
