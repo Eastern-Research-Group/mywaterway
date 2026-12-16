@@ -249,4 +249,16 @@ describe('Tribe Visual Regression Testing', () => {
       cy.get(mapId).matchSnapshot('verify-tribe-gis');
     });
   });
+
+  it('Verify zooming to point based tribe', () => {
+    cy.visit('/tribe/100000561');
+
+    cy.wait(10000);
+
+    cy.waitForLoadFinish();
+
+    cy.wait(10000);
+
+    cy.get(mapId).matchSnapshot('verify-tribe-point-based-zoom');
+  });
 });
