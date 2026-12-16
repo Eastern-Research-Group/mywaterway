@@ -1079,117 +1079,26 @@ function useSharedLayers({
   }
 
   function getTribalLayer() {
-    // redefining the renderer for the alaska native villages and other tribes
-    // layers so the default size value is used
-    let renderer = new SimpleRenderer({
-      symbol: new SimpleMarkerSymbol({
-        style: 'circle',
-        color: [158, 0, 124, 1],
-        outline: {
-          style: 'solid',
-          color: [0, 0, 0, 1],
-          width: 0.75,
+    const layers: FeatureLayer[] = [];
+    configFiles.data.services.tribal.layerSettings.forEach((layerSetting) => {
+      layers.push(new FeatureLayer({
+        id: `tribalLayer-${layerSetting.id}`,
+        url: `${configFiles.data.services.tribal.url}/${layerSetting.id}`,
+        title: layerSetting.name,
+        outFields: layerSetting.outFields,
+        listMode: 'hide',
+        visible: true,
+        labelsVisible: false,
+        legendEnabled: false,
+        renderer: layerSetting.renderer as NonNullable<
+          ConstructorParameters<typeof FeatureLayer>[0]
+        >['renderer'],
+        popupTemplate: {
+          title: getTitle,
+          content: getTemplate,
+          outFields: layerSetting.outFields,
         },
-      }),
-    });
-
-    const alaskaNativeVillageOutFields = ['NAME', 'TRIBE_NAME'];
-    const alaskaNativeVillages = new FeatureLayer({
-      id: 'tribalLayer-1',
-      url: `${configFiles.data.services.tribal}/1`,
-      title: 'Alaska Native Villages',
-      outFields: alaskaNativeVillageOutFields,
-      listMode: 'hide',
-      visible: true,
-      labelsVisible: false,
-      legendEnabled: false,
-      renderer,
-      popupTemplate: {
-        title: getTitle,
-        content: getTemplate,
-        outFields: alaskaNativeVillageOutFields,
-      },
-    });
-
-    renderer.symbol.color = new Color([168, 112, 0, 1]);
-    const lower48TribalOutFields = ['TRIBE_NAME'];
-    const otherTribes = new FeatureLayer({
-      id: 'tribalLayer-5',
-      url: `${configFiles.data.services.tribal}/5`,
-      title: 'Virginia Federally Recognized Tribes',
-      outFields: lower48TribalOutFields,
-      listMode: 'hide',
-      visible: true,
-      legendEnabled: false,
-      labelsVisible: false,
-      renderer,
-      popupTemplate: {
-        title: getTitle,
-        content: getTemplate,
-        outFields: lower48TribalOutFields,
-      },
-    });
-
-    renderer = new SimpleRenderer({
-      symbol: new SimpleFillSymbol({
-        style: 'solid',
-        color: new Color([154, 154, 154, 0.75]),
-        outline: {
-          style: 'solid',
-          color: [110, 110, 110, 0.75],
-          width: 1,
-        },
-      }),
-    });
-    const americanIndianReservations = new FeatureLayer({
-      id: 'tribalLayer-2',
-      url: `${configFiles.data.services.tribal}/2`,
-      title: 'American Indian Reservations',
-      outFields: lower48TribalOutFields,
-      listMode: 'hide',
-      visible: true,
-      labelsVisible: false,
-      legendEnabled: false,
-      renderer,
-      popupTemplate: {
-        title: getTitle,
-        content: getTemplate,
-        outFields: lower48TribalOutFields,
-      },
-    });
-
-    const americanIndianOffReservations = new FeatureLayer({
-      id: 'tribalLayer-3',
-      url: `${configFiles.data.services.tribal}/3`,
-      title: 'American Indian Off-Reservation Trust Lands',
-      outFields: lower48TribalOutFields,
-      listMode: 'hide',
-      visible: true,
-      labelsVisible: false,
-      legendEnabled: false,
-      renderer,
-      popupTemplate: {
-        title: getTitle,
-        content: getTemplate,
-        outFields: lower48TribalOutFields,
-      },
-    });
-
-    const oklahomaStatisticalAreas = new FeatureLayer({
-      id: 'tribalLayer-4',
-      url: `${configFiles.data.services.tribal}/4`,
-      title: 'American Indian Oklahoma Statistical Areas',
-      outFields: lower48TribalOutFields,
-      listMode: 'hide',
-      visible: true,
-      legendEnabled: false,
-      labelsVisible: false,
-      renderer,
-      popupTemplate: {
-        title: getTitle,
-        content: getTemplate,
-        outFields: lower48TribalOutFields,
-      },
+      }));
     });
 
     const tribalLayer = new GroupLayer({
@@ -1197,13 +1106,7 @@ function useSharedLayers({
       title: 'Tribal Areas',
       listMode: 'show',
       visible: false,
-      layers: [
-        alaskaNativeVillages,
-        americanIndianReservations,
-        americanIndianOffReservations,
-        oklahomaStatisticalAreas,
-        otherTribes,
-      ],
+      layers,
     });
     setLayer('tribalLayer', tribalLayer);
     return tribalLayer;

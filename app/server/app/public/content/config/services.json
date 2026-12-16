@@ -20,7 +20,143 @@
   "mappedWater": "https://hydro.nationalmap.gov/arcgis/rest/services/NHDPlus_HR/MapServer",
   "upstreamWatershed": "https://gispub.epa.gov/arcgis/rest/services/OW/CatchmentFabric/MapServer/2/",
   "nonprofits": "https://services7.arcgis.com/RozrT2Mi6zTs0s5F/arcgis/rest/services/Nonprofits_10_24_18/FeatureServer/0/",
-  "tribal": "https://geopub.epa.gov/arcgis/rest/services/EMEF/Tribal/MapServer",
+  "tribal": {
+    "url": "https://geopub.epa.gov/arcgis/rest/services/EMEF/Tribal/MapServer",
+    "layerSettings": [
+      {
+        "name": "Alaska Native Villages",
+        "id": "1",
+        "outFields": ["NAME", "TRIBE_NAME"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-marker",
+            "style": "circle",
+            "color": [158, 0, 124, 1],
+            "outline": {
+              "style": "solid",
+              "color": [0, 0, 0, 1],
+              "width": 0.75
+            }
+          }
+        },
+        "searchExactMatch": false,
+        "searchFields": ["TRIBE_NAME"],
+        "searchOutFields": ["TRIBE_NAME"],
+        "searchSuggestionTemplate": "{TRIBE_NAME}"
+      },
+      {
+        "name": "Virginia Federally Recognized Tribes (Point Locations)",
+        "id": "5",
+        "outFields": ["TRIBE_NAME"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-marker",
+            "style": "circle",
+            "color": [168, 112, 0, 1],
+            "outline": {
+              "style": "solid",
+              "color": [0, 0, 0, 1],
+              "width": 0.75
+            }
+          }
+        },
+        "searchExactMatch": false,
+        "searchFields": ["TRIBE_NAME"],
+        "searchOutFields": ["TRIBE_NAME"],
+        "searchSuggestionTemplate": "{TRIBE_NAME}"
+      },
+      {
+        "name": "American Indian Reservations",
+        "id": "2",
+        "outFields": ["TRIBE_NAME"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-fill",
+            "style": "solid",
+            "color": [154, 154, 154, 0.75],
+            "outline": {
+              "style": "solid",
+              "color": [110, 110, 110, 0.75],
+              "width": 1
+            }
+          }
+        },
+        "searchExactMatch": false,
+        "searchFields": ["TRIBE_NAME"],
+        "searchOutFields": ["TRIBE_NAME"],
+        "searchSuggestionTemplate": "{TRIBE_NAME}"
+      },
+      {
+        "name": "American Indian Off-Reservation Trust Lands",
+        "id": "3",
+        "outFields": ["TRIBE_NAME"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-fill",
+            "style": "solid",
+            "color": [154, 154, 154, 0.75],
+            "outline": {
+              "style": "solid",
+              "color": [110, 110, 110, 0.75],
+              "width": 1
+            }
+          }
+        },
+        "searchExactMatch": false,
+        "searchFields": ["TRIBE_NAME"],
+        "searchOutFields": ["TRIBE_NAME"],
+        "searchSuggestionTemplate": "{TRIBE_NAME}"
+      },
+      {
+        "name": "American Indian Oklahoma Statistical Areas",
+        "id": "4",
+        "outFields": ["TRIBE_NAME"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-fill",
+            "style": "solid",
+            "color": [154, 154, 154, 0.75],
+            "outline": {
+              "style": "solid",
+              "color": [110, 110, 110, 0.75],
+              "width": 1
+            }
+          }
+        },
+        "searchExactMatch": false,
+        "searchFields": ["TRIBE_NAME"],
+        "searchOutFields": ["TRIBE_NAME"],
+        "searchSuggestionTemplate": "{TRIBE_NAME}"
+      },
+      {
+        "name": "Virginia Federally Recognized Tribes (Trust Lands)",
+        "id": "6",
+        "outFields": ["Names", "EPA_ID", "LEAD_REGION"],
+        "renderer": {
+          "type": "simple",
+          "symbol": {
+            "type": "simple-fill",
+            "style": "solid",
+            "color": [154, 154, 154, 0.75],
+            "outline": {
+              "style": "solid",
+              "color": [110, 110, 110, 0.75],
+              "width": 1
+            }
+          }
+        },
+        "searchExactMatch": false,
+        "searchFields": ["Names"],
+        "searchOutFields": ["Names"],
+        "searchSuggestionTemplate": "{Names}"
+      }
+    ]
+  },
   "congressional": "https://services.arcgis.com/P3ePLMYs2RVChkJx/ArcGIS/rest/services/USA_119th_Congressional_Districts/FeatureServer",
   "wsio": "https://gispub.epa.gov/arcgis/rest/services/OW/RPS/MapServer/0",
   "waterbodyService": {
@@ -356,7 +492,7 @@
       "name": "EnviroAtlas - USA State Boundaries"
     },
     {
-      "urlLookup": "tribal",
+      "urlLookup": "tribal.url",
       "wildcardUrl": "{urlLookup}*",
       "name": "geopub - EMEF tribal"
     },

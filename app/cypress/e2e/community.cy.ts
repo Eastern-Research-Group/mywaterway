@@ -63,6 +63,14 @@ describe('Community page search', () => {
     cy.url().should('equal', `${window.location.origin}/community`);
     cy.findByText('Error Getting Location').should('exist');
   });
+
+  it('Deduplicate search results within search sources', () => {
+    const search = 'Confederated Tribes of the Coos, Lower Umpqua and Siuslaw Indians';
+    cy.findByPlaceholderText('Search by address', { exact: false }).type(
+      search,
+    );
+    cy.findAllByText(search).should('have.length', 1);
+  });
 });
 
 describe('Community page zero waterbodies message', () => {

@@ -731,10 +731,13 @@ export function getPopupTitle(attributes: PopupAttributes | null) {
   }
 
   // other tribal layers just use the tribe name
-  else if ('TRIBE_NAME' in attributes) {
+  else if (
+    'TRIBE_NAME' in attributes || 
+    ('Names' in attributes && 'EPA_ID' in attributes && 'LEAD_REGION' in attributes) // Virginia Federally Recognized Tribes (Trust Lands)
+  ) {
     // want to display name for Alaska Native Villages
     if (isVillage(attributes)) title = attributes.NAME;
-    else title = attributes.TRIBE_NAME;
+    else title = attributes.TRIBE_NAME || attributes.Names;
   }
 
   // want to display allotment for Alaska Native Allotments
@@ -918,7 +921,10 @@ export function getPopupContent({
     }
 
     // Alaska Native Village or other tribal feature
-    else if ('TRIBE_NAME' in attributes) {
+    else if (
+    'TRIBE_NAME' in attributes ||
+    ('Names' in attributes && 'EPA_ID' in attributes && 'LEAD_REGION' in attributes) // Virginia Federally Recognized Tribes (Trust Lands)
+    ) {
       if ('NAME' in attributes) type = 'Alaska Native Village';
       else type = 'Tribe';
     }

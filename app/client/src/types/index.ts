@@ -651,7 +651,19 @@ export interface ServicesData {
   };
   sfdw: string;
   stateBoundaries: string;
-  tribal: string;
+  tribal: {
+    url: string;
+    layerSettings: {
+      name: string;
+      id: string;
+      outFields: string[];
+      renderer: RendererProperties;
+      searchExactMatch: boolean;
+      searchFields: string[];
+      searchOutFields: string[];
+      searchSuggestionTemplate: string;
+    }[];
+  };
   undergroundStorageTanks: string;
   upstreamWatershed: string;
   usgs: {

@@ -47,7 +47,7 @@
     "allure-commandline": "2.46.1",
     "allure-cypress": "3.13.0",
     "concurrently": "10.0.6",
-    "cypress": "16.1.1",
+    "cypress": "16.6.0",
     "eslint-plugin-cypress": "7.0.2",
     "istanbul-lib-coverage": "3.2.2",
     "nyc": "18.0.0",
