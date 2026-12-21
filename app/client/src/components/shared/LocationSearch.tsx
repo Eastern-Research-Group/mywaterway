@@ -109,6 +109,18 @@ function getHighlightParts(text: string, searchString: string) {
   return parts;
 }
 
+// Drops results whose text matches an earlier result, ignoring case.
+function dedupeResults(results: FlattenedResult[]) {
+  const seen = new Set<string>();
+  return results.filter((result) => {
+    if (!result.text) return true;
+    const text = result.text.toLowerCase();
+    if (seen.has(text)) return false;
+    seen.add(text);
+    return true;
+  });
+}
+
 function pickSourcesHof(sources: LocationSearchSource[]) {
   return (names: string[]) => {
     return sources.filter((source) => names.includes(source.name));
@@ -766,7 +778,7 @@ function LocationSearch({ route, label }: Readonly<Props>) {
           return [
             ...acc1,
             {
-              results,
+              results: dedupeResults(results),
               error,
               group: group.id,
               status: requestedSources.some((source) =>
@@ -1317,17 +1329,7 @@ function LocationSearch({ route, label }: Readonly<Props>) {
                   >
                     {filteredSuggestions.map((suggestions) => {
                       const title = getGroupTitle(suggestions, sourceGroups);
-
-                      //deduplicate results
-                      let results = suggestions.results ?? [];
-                      const added = new Set<string>();
-                      results = results.filter((r) => {
-                        if (!r.text) return true;
-                        if (added.has(r.text)) return false;
-                        added.add(r.text);
-                        return true;
-                      });
-                      suggestions.results = results;
+                      const { results } = suggestions;
 
                       layerEndIndex += results.length;
 
