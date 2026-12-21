@@ -10,6 +10,7 @@ import {
   useFlexLayout,
   useFilters,
 } from 'react-table';
+import { Virtuoso } from 'react-virtuoso';
 import IconArrowDown from '~icons/fa7-solid/arrow-down';
 import IconArrowUp from '~icons/fa7-solid/arrow-up';
 // components
@@ -167,6 +168,8 @@ type Props = {
   initialSortBy?: Array<{ id: string; desc?: boolean }>;
   placeholder?: string;
   striped?: boolean;
+  virtualized?: boolean;
+  virtualizedHeight?: number | string;
 };
 
 function ReactTable({
@@ -177,6 +180,8 @@ function ReactTable({
   initialSortBy = [],
   placeholder,
   striped = false,
+  virtualized = false,
+  virtualizedHeight = '70vh',
 }: Props) {
   // Initializes the column widths based on the table width
   const [tableWidth, setTableWidth] = useState(0);
@@ -250,6 +255,32 @@ function ReactTable({
     </div>
   );
 
+  const renderRow = (row, i: number) => {
+    const isEven = i % 2 === 0;
+    prepareRow(row);
+
+    const { key, ...restRowProps } = row.getRowProps();
+    return (
+      <div
+        className={`rt-tr ${striped ? 'rt-striped' : ''} ${
+          isEven ? '-odd' : '-even'
+        }`}
+        role="row"
+        key={key}
+        {...restRowProps}
+      >
+        {row.cells.map((cell) => {
+          const { key, ...restCellProps } = cell.getCellProps();
+          return (
+            <div className="rt-td" role="gridcell" key={key} {...restCellProps}>
+              {cell.render('Cell')}
+            </div>
+          );
+        })}
+      </div>
+    );
+  };
+
   return (
     <>
       {clearFiltersLinkButton('0 0 0.5rem 0')}
@@ -314,36 +345,15 @@ function ReactTable({
             })}
           </div>
           <div className="rt-tbody" {...getTableBodyProps()}>
-            {rows.map((row, i) => {
-              const isEven = i % 2 === 0;
-              prepareRow(row);
-
-              const { key, ...restRowProps } = row.getRowProps();
-              return (
-                <div
-                  className={`rt-tr ${striped ? 'rt-striped' : ''} ${
-                    isEven ? '-odd' : '-even'
-                  }`}
-                  role="row"
-                  key={key}
-                  {...restRowProps}
-                >
-                  {row.cells.map((cell) => {
-                    const { key, ...restCellProps } = cell.getCellProps();
-                    return (
-                      <div
-                        className="rt-td"
-                        role="gridcell"
-                        key={key}
-                        {...restCellProps}
-                      >
-                        {cell.render('Cell')}
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
+            {virtualized ? (
+              <Virtuoso
+                style={{ height: virtualizedHeight }}
+                data={rows}
+                itemContent={(index, row) => renderRow(row, index)}
+              />
+            ) : (
+              rows.map((row, i) => renderRow(row, i))
+            )}
           </div>
         </div>
       </div>

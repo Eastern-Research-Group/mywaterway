@@ -50,6 +50,7 @@ export function fetchParseCsv<T = unknown>(url: string) {
       dynamicTyping: true,
       error: (err) => reject(err),
       header: true,
+      skipEmptyLines: true,
       // Papa builds its worker from its own stringified source, which
       // minification breaks, so the parse silently never finishes
       // https://github.com/mholt/PapaParse/issues/1122

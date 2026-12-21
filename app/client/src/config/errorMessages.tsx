@@ -177,6 +177,9 @@ export const waterbodyReportError = (type) =>
 export const attainsParameterServiceError =
   'Parameter information is temporarily unavailable, please try again later.';
 
+export const wqpCharacteristicDomainServiceError =
+  'Water Quality Portal information is temporarily unavailable, please try again later.';
+
 // Add Data Widget //
 export const webServiceErrorMessage = 'An error occurred in the web service';
 

@@ -815,7 +815,7 @@ function PastConditionsTab({ setMonitoringDisplayed }) {
                   <span css={showLessMoreStyles}>
                     Click on each monitoring location on the map or in the list
                     below to find out more about what was monitored at each
-                    location."
+                    location.
                   </span>
                 }
               />
