@@ -11,7 +11,6 @@ import FeatureLayer from '@arcgis/core/layers/FeatureLayer';
 import Graphic from '@arcgis/core/Graphic';
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import GroupLayer from '@arcgis/core/layers/GroupLayer';
-import * as reactiveUtils from '@arcgis/core/core/reactiveUtils';
 import Viewpoint from '@arcgis/core/Viewpoint';
 import IconList from '~icons/fa7-solid/list';
 import IconMapMarkedAlt from '~icons/fa7-solid/map-marked-alt';
@@ -877,11 +876,7 @@ function TribalMap({
         });
 
         selectedTribeLayer.addMany(graphics);
-        reactiveUtils
-          .whenOnce(() => !mapView.updating)
-          .then(() => {
-            setSelectedTribeGraphicsReady(true);
-          });
+        setSelectedTribeGraphicsReady(true);
       })
       .catch((error) => {
         console.error(error);
